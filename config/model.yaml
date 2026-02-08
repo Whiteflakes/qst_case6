@@ -1,0 +1,43 @@
+model:
+  type: resnet
+  input_channels: 1
+  resnet_depth: 18
+  pretrained: false
+  freeze_backbone: true
+  trainable_blocks: 1
+  dropout: 0.2
+  fc_units: [256]
+  output_activation: sigmoid
+  output_order: [theta, phi]
+  target_encoding: phi_sincos
+
+training:
+  batch_size: 16
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  seed: 42
+  num_workers: 0
+  device: auto
+  log_dir: runs/bs_cnn
+  checkpoint_dir: outputs/checkpoints
+  eval_every: 1
+  log_every: 1
+  checkpoint_every: 0
+  loss_weights:
+    theta_mse: 1.0
+    theta_mae: 0.25
+    phi_mse: 1.0
+    phi_mae: 0.25
+
+data:
+  dataset_path: data/wigner_bs_dataset.h5
+  num_samples: 10000
+  split: [0.8, 0.1, 0.1]
+  regenerate: false
+  cache_in_memory: false
+  log_every: 200
+  max_attempts: 8
+  normalize:
+    wigner: minmax
+    targets: none

@@ -1,0 +1,28 @@
+[project]
+name = "circuit-simulation"
+version = "0.1.0"
+description = "Neural network for predicting quantum circuit parameters from Wigner functions"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "jupyter>=1.1.1",
+    "mrmustard",
+    "plotly>=5.24.1",
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "pyyaml>=6.0",
+    "h5py>=3.9.0",
+    "numpy>=1.23.0",
+    "matplotlib>=3.7.0",
+    "scikit-learn>=1.3.0",
+    "tensorboard>=2.13.0",
+    "pytest>=9.0.2",
+]
+
+[tool.uv.sources]
+mrmustard = { git = "https://github.com/XanaduAI/MrMustard.git" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --import-mode=prepend"

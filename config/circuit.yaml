@@ -1,0 +1,18 @@
+circuit:
+  modes: 3
+  max_squeezing: 0.8
+  max_photons: 3
+  beam_splitters:
+    modes: [[0, 1], [1, 2], [1, 0]]
+    theta_range: [0.0, 1.5707963267948966]
+    phi_range: [0.0, 6.283185307179586]
+
+wigner:
+  # Grid used for discretized Wigner function
+  x_range: [-3.0, 3.0]
+  p_range: [-3.0, 3.0]
+  resolution: 15
+  vmin: -0.3183098861837907   # -1/π
+  vmax:  0.3183098861837907   #  1/π
+  cmap: "RdBu"
+
